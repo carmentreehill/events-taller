@@ -10,6 +10,7 @@ func (db *DB) GetEvents(ctx context.Context) ([]utils.Event, error) {
 	query := `
 		SELECT id, title, description, start_time, end_time, created_at
 		FROM events
+		ORDER BY start_time ASC
 	`
 	rows, err := db.db.QueryContext(ctx, query)
 	if err != nil {

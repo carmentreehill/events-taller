@@ -2,6 +2,8 @@ package db
 
 import (
 	"context"
+	"database/sql"
+	"errors"
 
 	"github.com/google/uuid"
 
@@ -30,6 +32,9 @@ func (d *DB) GetEvent(ctx context.Context, id string) (*utils.Event, error) {
 		&event.CreatedAt,
 	)
 	if err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			return nil, errors.New("event not found")
+		}
 		return nil, err
 	}
 

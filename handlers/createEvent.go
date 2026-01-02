@@ -60,11 +60,7 @@ func validateEvent(event utils.Event) error {
 	}
 
 	if len(event.Title) > 100 {
-		return errors.New("title must be less than 100 characters")
-	}
-
-	if event.StartTime.After(event.EndTime) {
-		return errors.New("start time must be before end time")
+		return errors.New("title must be less or equal to 100 characters")
 	}
 
 	if event.StartTime.IsZero() {
@@ -74,5 +70,10 @@ func validateEvent(event utils.Event) error {
 	if event.EndTime.IsZero() {
 		return errors.New("end time is required")
 	}
+
+	if event.StartTime.After(event.EndTime) {
+		return errors.New("start time must be before end time")
+	}
+
 	return nil
 }
