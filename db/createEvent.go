@@ -3,6 +3,8 @@ package db
 import (
 	"context"
 	"errors"
+
+	"github.com/carmentreehill/events-taller/utils"
 )
 
 func (db *DB) CreateEvent(ctx context.Context, event *utils.Event) error {

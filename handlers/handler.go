@@ -1,5 +1,9 @@
 package handlers
 
+import (
+	"github.com/carmentreehill/events-taller/db"
+)
+
 const (
 	EventPath   = "/events"
 	EventIdPath = "/events/{id}"

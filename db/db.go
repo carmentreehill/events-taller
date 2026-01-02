@@ -4,6 +4,8 @@ import (
 	"context"
 	"database/sql"
 	"log"
+
+	_ "github.com/lib/pq"
 )
 
 type DB struct {
@@ -16,4 +18,8 @@ func NewDB(ctx context.Context, connectionString string) *DB {
 		log.Fatal(err)
 	}
 	return &DB{db: db}
+}
+
+func (d *DB) Close() error {
+	return d.db.Close()
 }

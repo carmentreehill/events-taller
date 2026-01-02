@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"time"
 
+	"github.com/carmentreehill/events-taller/utils"
 	"github.com/google/uuid"
 )
 
@@ -18,7 +19,7 @@ func (h *Handler) CreateEventHandler() http.Handler {
 			return
 		}
 
-		var event Event
+		var event utils.Event
 
 		err = json.Unmarshal(body, &event)
 		if err != nil {
@@ -41,19 +42,25 @@ func (h *Handler) CreateEventHandler() http.Handler {
 			return
 		}
 
+		response, err := json.Marshal(event)
+		if err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
+		}
+
 		w.WriteHeader(http.StatusCreated)
 		w.Header().Set("Content-Type", "application/json")
-		w.Write(event.MarshalJSON())
+		w.Write(response)
 	})
 }
 
-func validateEvent(event Event) error {
+func validateEvent(event utils.Event) error {
 	if event.Title == "" {
 		return errors.New("title is required")
 	}
 
-	if event.Title.Len() > 100 {
-		return errors.New("description must be less than 1000 characters")
+	if len(event.Title) > 100 {
+		return errors.New("title must be less than 100 characters")
 	}
 
 	if event.StartTime.After(event.EndTime) {
