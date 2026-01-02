@@ -12,7 +12,7 @@ import (
 )
 
 func main() {
-	database := db.NewDB(context.Background(), "postgres://postgres:postgres@localhost:5432/events")
+	database := db.NewDB(context.Background(), "postgres://postgres:postgres@localhost/events?sslmode=disable")
 
 	defer database.Close()
 
